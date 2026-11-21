@@ -13,7 +13,16 @@ export async function reviewCode(code) {
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),signal:controller.signal});
-    if (!response.ok) throw new Error(`El servicio respondió HTTP ${response.status}`);
+    if (!response.ok) {
+      let detail = '';
+      try {
+        const body = await response.json();
+        if (typeof body.error === 'string') detail = `: ${body.error}`;
+      } catch {
+        // The API may return a non-JSON error body.
+      }
+      throw new Error(`El servicio respondió HTTP ${response.status}${detail}`);
+    }
     return validateReview(await response.json());
   } catch(e) {
     if(e.name==='AbortError') throw new Error('La solicitud excedió el tiempo de espera');
