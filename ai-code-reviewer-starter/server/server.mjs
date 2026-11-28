@@ -1,5 +1,6 @@
 
 import http from "node:http";
+import 'dotenv/config';
 
 const PORT = 3001;
 const API_KEY = process.env.GEMINI_API_KEY;

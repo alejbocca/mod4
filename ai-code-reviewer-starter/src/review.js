@@ -10,7 +10,7 @@ export async function reviewCode(code) {
     return validateReview({issues: code.includes('.map(') && !code.includes('key=') ? [{severity:'warning',title:'Revisa la propiedad key',explanation:'Los elementos de una lista React deben tener una clave estable.',suggestion:'Utiliza key={item.id} cuando exista un identificador único.'}] : [{severity:'info',title:'Revisión simulada',explanation:'Modo de práctica sin modelo de IA conectado.',suggestion:'Configura VITE_REVIEW_API_URL para usar el endpoint del docente.'}]});
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),signal:controller.signal});
     if (!response.ok) {
